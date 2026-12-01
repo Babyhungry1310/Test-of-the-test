@@ -1,0 +1,5 @@
+...                                                                      [100%]
+3 passed in 73.45s (0:01:13)
+{"status": "PASS", "findings": []}
+
+EXIT_CODE: 0

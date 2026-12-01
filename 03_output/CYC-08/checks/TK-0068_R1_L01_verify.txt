@@ -1,0 +1,5 @@
+Base: 89967838ddb12d496c62197e828e107ec1081b79
+python -m pytest -q tools/tests/test_run_schema_path.py tools/tests/test_task_schema_path.py
+9 passed in 0.41s
+Historical compatibility: validate each of 61 base run front matters with Draft202012Validator using base and updated run.schema.json; compare sets of invalid run names.
+Invalid before: 24; invalid after: 24; newly invalid: 0.

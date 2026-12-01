@@ -1,0 +1,9 @@
+Nguồn: bản chép do Astra chuyển tiếp từ thông điệp msg_20e7d35a264a.
+Người gửi theo metadata Astra cung cấp: orca_session_id:163c33f7-4b3a-4c51-b17d-6a0e5f325008 (Luna).
+Subject: Re: G11
+Head theo phiếu giao review msg_873232dced79: 7c10fc7a0d531c6f2f4689b754a79e6ac1896fe1.
+Thời gian: không có trong bản hiển thị được chuyển tiếp.
+Provenance: bản chép chuyển tiếp, không phải bản export gốc được đối chiếu độc lập.
+
+Trích nguyên văn body do Astra cung cấp:
+Ghi nhận G11: gate v5 --run-tools-tests đạt; head 453 passed, base 432 passed, lỗi test_live_catalog_passes là kế thừa; gate không chạy --run-verify. Verdict độc lập vòng 1 vẫn FAIL do E40: evidence dạng văn bản 21 tests passed khớp regex path, không có blob tương ứng, nên code phát CLAIM_MISMATCH; theo DEC-0041/SPEC_TOOLS VALIDATE_R2 tiêu chí hành vi chưa có phép kiểm độc lập phải là UNKNOWN. L04 không bao phủ ca này. Đề nghị sửa phân loại evidence tự do và thêm regression test; không chạy thêm verify.

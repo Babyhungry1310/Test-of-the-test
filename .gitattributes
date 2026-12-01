@@ -1,0 +1,32 @@
+* text=auto eol=lf
+
+*.md text eol=lf working-tree-encoding=UTF-8
+*.yaml text eol=lf working-tree-encoding=UTF-8
+*.yml text eol=lf working-tree-encoding=UTF-8
+*.json text eol=lf working-tree-encoding=UTF-8
+*.txt text eol=lf working-tree-encoding=UTF-8
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.pdf binary
+*.zip binary
+*.7z binary
+*.gz binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.mp3 binary
+*.mp4 binary
+
+# Bằng chứng lịch sử ghi trên Windows (CRLF / UTF-16); giữ nguyên byte, không chuyển đổi (F24)
+03_output/CYC-03/checks/TK-0018_R1_L01_*.txt -text -working-tree-encoding
+03_output/CYC-06/checks/TK-0023_R1_L01_*.txt -text -working-tree-encoding
+03_output/CYC-07/checks/TK-0036_R1_L01_verify.txt -text -working-tree-encoding
+03_output/CYC-08/checks/TK-0036_R1_L02_verify.txt -text -working-tree-encoding

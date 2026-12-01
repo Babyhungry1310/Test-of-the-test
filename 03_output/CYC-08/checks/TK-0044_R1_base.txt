@@ -1,0 +1,6 @@
+Base: f03c2bf257c344b19b813e988871d4024074b9c9
+CWD: C:\Users\linhdh\orca\workspaces\Test-Hardness-V1.0.0\TK-0044-R1
+Command: python -m pytest -q --tb=line
+.......................                                                  [100%]
+23 passed in 3.44s
+EXIT_CODE: 0

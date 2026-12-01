@@ -1,0 +1,5 @@
+Base and HEAD: 3465d8ec16312d4355961605fdee3f02cf5d84b7
+CWD: C:\Users\linhdh\orca\Test-Hardness-V1.0.0.local\scratch\TK-0044\base
+Command: python <task-worktree>/tools/drift_check.py --base 3465d8ec16312d4355961605fdee3f02cf5d84b7 --branch main --open-lead 0 --json --strict
+{"status": "PASS", "findings": []}
+EXIT_CODE: 0
