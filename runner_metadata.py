@@ -35,6 +35,9 @@ with tempfile.TemporaryDirectory(prefix='pre-push-scan-') as folder:
         if os.path.normcase(str(candidate.resolve())) == os.path.normcase(str(path.resolve())): correct += 1
     print('python', sys.version.split()[0], 'git_version', subprocess.run(['git', '--version'], capture_output=True, text=True).stdout.strip(), 'exit', p.returncode)
     print('progress', len(progress), 'exact', len(exact), 'resolved_to_fixture', correct, 'warning_error', sum(bool(re.search(r'\b(?:WARNING|ERROR|CRITICAL)\b', x)) for x in lines))
+    code = 'import os,sys,json; from detect_secrets.core.scan import get_files_to_scan; n=sys.argv[1]; cwd=os.getcwd(); real=os.path.realpath(os.path.join(cwd,n)); sliced=real[len(cwd)+1:]; print(json.dumps(dict(cwd_real_equal=os.path.realpath(cwd)==cwd,cwd_real_casefold_equal=os.path.normcase(os.path.realpath(cwd))==os.path.normcase(cwd),cwd_len=len(cwd),real_parent_len=len(os.path.dirname(real)),slice_is_name=sliced==n,slice_exists=os.path.isfile(sliced),name_exists=os.path.isfile(n),listed=len(list(get_files_to_scan(n,should_scan_all_files=True))))))'
+    probe = subprocess.run([str(sh), '-c', 'exec python -c "$@"', 'scanner', code, name], cwd=folder, env=dict(os.environ, PYTHONUTF8='1'), capture_output=True, timeout=120)
+    print('path_metadata_exit', probe.returncode, 'path_metadata', probe.stdout.decode('utf-8', 'replace').strip())
     try:
         data = json.loads(p.stdout)
         entries = [item for values in data['results'].values() for item in values]
