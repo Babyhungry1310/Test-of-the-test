@@ -46,3 +46,11 @@ with tempfile.TemporaryDirectory(prefix='pre-push-scan-') as folder:
         print('canary', canary, 'profile_match', profile, 'result_key_count', len(data['results']))
     except (ValueError, KeyError, TypeError):
         print('json_invalid')
+    canonical_folder = os.path.realpath(folder)
+    q = subprocess.run([str(sh), '-c', 'exec detect-secrets -v scan --all-files --no-verify "$@"', 'scanner', *flags, name], cwd=canonical_folder, env=dict(os.environ, PYTHONUTF8='1'), capture_output=True, timeout=120)
+    qlines = q.stderr.decode('utf-8', 'replace').splitlines()
+    qdata = json.loads(q.stdout)
+    qentries = [item for values in qdata['results'].values() for item in values]
+    qcanary = sum(x.get('hashed_secret') == hashlib.sha1(marker.encode()).hexdigest() and x.get('line_number') == 2 and x.get('type') == 'AWS Access Key' for x in qentries)
+    qprofile = canonical(qdata['plugins_used']) == canonical(expected_plugins) and canonical(qdata['filters_used']) == canonical(expected_filters)
+    print('canonical_cwd_exit', q.returncode, 'progress_exact', sum(bool(re.fullmatch(r'\[scan\]\s+INFO\s+Checking file: ' + re.escape(name), x)) for x in qlines), 'warning_error', sum(bool(re.search(r'\b(?:WARNING|ERROR|CRITICAL)\b', x)) for x in qlines), 'canary', qcanary, 'profile_match', qprofile)
