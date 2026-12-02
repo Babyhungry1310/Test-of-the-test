@@ -22,3 +22,6 @@ with tempfile.TemporaryDirectory(prefix='tk0045-path-') as folder:
     env['PATH'] = os.pathsep.join(map(str, (mini_bin, Path(sys.executable).parent, git.parent, Path(os.environ['SystemRoot']) / 'System32')))
     p = subprocess.run([str(mini_bin / 'sh.exe'), '-c', 'command -v cat'], env=env, capture_output=True, text=True)
     print('mini_layout', 'cat_available', p.returncode == 0, 'stderr_present', bool(p.stderr.strip()))
+    shutil.copyfile(Path(sys.executable).parent / 'Scripts/detect-secrets.exe', mini_bin / 'detect-secrets.exe')
+    p = subprocess.run([str(mini_bin / 'sh.exe'), '-c', 'detect-secrets --version'], env=env, capture_output=True, text=True)
+    print('mini_scanner', 'exit', p.returncode, 'version_1_5_0', p.stdout.strip() == '1.5.0', 'stderr_empty', not p.stderr)
